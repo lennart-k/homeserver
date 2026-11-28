@@ -65,13 +65,13 @@
     - name: Start Matter server
       community.docker.docker_container:
         name: homeassistant-matter
-        image: ghcr.io/matter-js/python-matter-server:stable
+        image: ghcr.io/matter-js/matterjs-server:stable
         pull: true
         network_mode: host
-        privileged: true
-        security_opts:
-          - apparmor:unconfined
         restart_policy: unless-stopped
+        env:
+          NOBLE_BINDINGS: dbus
+          BLUETOOTH_ADAPTER: "0"
         volumes:
           - "{{ homeassistant_data_matter }}:/data/"
           - /run/dbus:/run/dbus:ro # For bluetooth
