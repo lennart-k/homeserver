@@ -8,7 +8,8 @@ immich_redis_image_version: "6.2"
 # persistent data
 immich_db_container_name: immich-db
 immich_db_image_name: ghcr.io/immich-app/postgres
-immich_db_image_version: 14-vectorchord0.3.0-pgvectors0.2.0
+immich_db_image_version: 19-vectorchord1.5.0-upgrade
+# immich_db_image_version: 14-vectorchord0.3.0-pgvectors0.2.0
 
 # Run Machine Learning models
 immich_ml_container_name: immich-machine_learning
